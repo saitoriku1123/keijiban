@@ -1,0 +1,17 @@
+{% extends "layout.html" %}
+{% block content %}
+    <div class="card" style="max-width:450px; margin: 4rem auto; padding: 3rem;">
+        <h1 style="text-align: center;">ログイン</h1>
+        <p style="text-align: center; color: var(--secondary); margin-bottom: 2.5rem;">おかえりなさい！</p>
+        <form method="POST">
+            <div style="margin-bottom: 2rem;">
+                <label style="font-weight: 600; color: var(--text);">ユーザ名</label>
+                <input type="text" name="username" required placeholder="登録したユーザ名を入力" style="margin-top: 0.5rem;">
+            </div>
+            <button type="submit" class="btn" style="width:100%; padding: 1rem; font-size: 1.1rem;">ログイン 🚀</button>
+        </form>
+        <p style="text-align:center; margin-top: 2rem; color: var(--secondary);">
+            アカウントをお持ちでないですか？ <a href="/register" style="color: var(--primary); font-weight: 600;">新規登録はこちら</a>
+        </p>
+    </div>
+{% endblock %}

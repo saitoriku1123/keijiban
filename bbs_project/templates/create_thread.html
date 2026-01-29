@@ -1,0 +1,24 @@
+{% extends "layout.html" %}
+{% block content %}
+    <div style="max-width: 700px; margin: auto;">
+        <a href="javascript:history.back()" style="text-decoration: none; color: var(--secondary); display: inline-flex; align-items: center; margin-bottom: 1rem; font-weight: 600;">
+            <span style="font-size: 1.2rem; margin-right: 0.5rem;">←</span> 戻る
+        </a>
+        <div class="card">
+            <h1 style="margin-bottom: 2rem;">新規スレッド作成</h1>
+            <form method="POST">
+                <div style="margin-bottom: 1.5rem;">
+                    <label style="font-weight: 600; color: var(--text); font-size: 1.1rem;">タイトル (必須)</label>
+                    <input type="text" name="title" placeholder="スレッドのタイトルを入力してください" required style="margin-top: 0.5rem; font-size: 1.1rem; padding: 1.2rem;">
+                </div>
+                <div style="margin-bottom: 2rem;">
+                    <label style="font-weight: 600; color: var(--text); font-size: 1.1rem;">最初の投稿内容 (必須)</label>
+                    <textarea name="content" rows="8" placeholder="話題の内容を詳しく書いてください..." required style="margin-top: 0.5rem; resize: vertical; font-size: 1.05rem;"></textarea>
+                </div>
+                <div style="text-align: right;">
+                    <button type="submit" class="btn" style="padding: 1rem 2.5rem; font-size: 1.1rem;">スレッドを公開する 🎉</button>
+                </div>
+            </form>
+        </div>
+    </div>
+{% endblock %}

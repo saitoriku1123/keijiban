@@ -1,0 +1,16 @@
+{% extends "layout.html" %}
+{% block content %}
+    <div class="card">
+        <h1>掲示板カテゴリ</h1>
+        <p style="color: var(--secondary); margin-bottom: 2rem;">興味のある板を選んで参加しましょう。</p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem;">
+            {% for board in boards %}
+            <a href="{{ url_for('view_board', board_id=board.id) }}" class="card card-hover" style="text-decoration:none; text-align:center; padding: 2rem; margin-bottom: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                <span style="font-size: 3rem; margin-bottom: 1rem; display: block;">📂</span>
+                <h3 style="margin:0 0 0.5rem 0; color:var(--text);">{{ board.title }}</h3>
+                <span class="badge">{{ board.category }}</span>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+{% endblock %}

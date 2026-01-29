@@ -1,0 +1,21 @@
+{% extends "layout.html" %}
+{% block content %}
+    <div class="card" style="max-width:450px; margin: 4rem auto; padding: 3rem;">
+        <h1 style="text-align: center;">アカウント作成</h1>
+        <p style="text-align: center; color: var(--secondary); margin-bottom: 2.5rem;">掲示板に参加して、会話を始めましょう。</p>
+        <form method="POST">
+            <div style="margin-bottom: 1.5rem;">
+                <label style="font-weight: 600; color: var(--text);">ユーザ名 (必須)</label>
+                <input type="text" name="username" required placeholder="例: bbs_taro" style="margin-top: 0.5rem;">
+            </div>
+            <div style="margin-bottom: 2rem;">
+                <label style="font-weight: 600; color: var(--text);">メールアドレス (任意)</label>
+                <input type="email" name="email" placeholder="example@mail.com" style="margin-top: 0.5rem;">
+            </div>
+            <button type="submit" class="btn" style="width:100%; padding: 1rem; font-size: 1.1rem;">登録して始める ✨</button>
+        </form>
+        <p style="text-align:center; margin-top: 2rem; color: var(--secondary);">
+            すでにアカウントをお持ちですか？ <a href="/login" style="color: var(--primary); font-weight: 600;">ログインはこちら</a>
+        </p>
+    </div>
+{% endblock %}

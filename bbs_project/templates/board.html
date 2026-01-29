@@ -1,0 +1,34 @@
+{% extends "layout.html" %}
+{% block content %}
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+        <div>
+            <h1 style="margin-bottom: 0.5rem;">{{ board.title }}</h1>
+            <span class="badge">{{ board.category }}</span>
+        </div>
+        <a href="{{ url_for('create_thread', board_id=board.id) }}" class="btn">+ 新規スレッド作成</a>
+    </div>
+
+    {% if not threads %}
+        <div class="card" style="text-align: center; padding: 4rem;">
+            <span style="font-size: 3rem; color: #ddd; display: block; margin-bottom: 1rem;">📭</span>
+            <p style="color: var(--secondary); font-size: 1.1rem;">まだスレッドがありません。<br>最初の話題を投稿してみませんか？</p>
+        </div>
+    {% endif %}
+
+    <div style="display: grid; gap: 1rem;">
+    {% for thread in threads %}
+    <a href="{{ url_for('view_thread', thread_id=thread.id) }}" style="text-decoration:none; color:inherit;">
+        <div class="card card-hover" style="padding: 1.5rem 2rem; display:flex; justify-content:space-between; align-items:center; margin-bottom: 0;">
+            <div>
+                <h3 style="margin:0 0 0.5rem 0; font-size: 1.3rem;">{{ thread.title }}</h3>
+                <div class="post-meta">
+                    <span style="margin-right: 0.5rem;">👤 {{ thread.creator.username }}</span>
+                    <span>🕒 {{ thread.created_at.strftime('%Y/%m/%d %H:%M') }}</span>
+                </div>
+            </div>
+            <span style="color:var(--primary); font-size: 1.5rem; margin-left: 1rem;">→</span>
+        </div>
+    </a>
+    {% endfor %}
+    </div>
+{% endblock %}

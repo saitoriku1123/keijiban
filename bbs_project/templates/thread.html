@@ -1,0 +1,57 @@
+{% extends "layout.html" %}
+{% block content %}
+    <div class="card">
+        <h1 style="margin-bottom: 2rem; border-bottom: 2px solid #f0f0f0; padding-bottom: 1.5rem;">{{ thread.title }}</h1>
+        
+        {% for post in posts %}
+        <div class="post {% if post.parent_id %}reply-box{% endif %}" id="post-{{ post.id }}">
+            <div class="post-header">
+                <div class="post-meta">
+                    <strong>No.{{ post.id }}</strong>
+                    <span style="margin: 0 0.5rem;">|</span>
+                    <span style="margin-right: 0.5rem;">👤 {{ post.author.username }}</span>
+                    <span>🕒 {{ post.created_at.strftime('%Y/%m/%d %H:%M') }}</span>
+                    {% if post.parent_id %}<a href="#post-{{ post.parent_id }}" class="badge" style="text-decoration: none; margin-left: 1rem;">>> No.{{ post.parent_id }} への返信</a>{% endif %}
+                </div>
+                <a href="#reply-form-box" class="btn btn-sm btn-outline" onclick="setReply({{ post.id }});">返信する</a>
+            </div>
+            <p class="post-content">{{ post.content }}</p>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="card" id="reply-form-box">
+        <h3 style="margin-bottom: 1.5rem;">投稿・返信フォーム</h3>
+        {% if user %}
+            <div id="reply-target-display" style="display: none; background: #eef6fc; padding: 0.8rem 1.2rem; border-radius: var(--radius); margin-bottom: 1rem; color: var(--primary-dark); font-weight: 600; align-items: center; justify-content: space-between;">
+                <span>返信先: <span id="reply-target-number"></span></span>
+                <button type="button" onclick="clearReply();" style="background: none; border: none; color: var(--secondary); cursor: pointer; font-size: 1.2rem; padding: 0 0.5rem;">×</button>
+            </div>
+
+            <form method="POST">
+                <input type="hidden" name="parent_id" id="parent_id">
+                <textarea name="content" rows="5" placeholder="ここにメッセージを入力してください..." required style="resize: vertical;"></textarea>
+                <div style="text-align: right; margin-top: 1rem;">
+                    <button type="submit" class="btn" style="padding-left: 2rem; padding-right: 2rem;">書き込む 🖊️</button>
+                </div>
+            </form>
+        {% else %}
+            <div style="text-align: center; padding: 2rem; background: #f8f9fa; border-radius: var(--radius);">
+                <p style="font-size: 1.1rem; color: var(--secondary); margin-bottom: 1.5rem;">投稿するにはログインが必要です。</p>
+                <a href="/login" class="btn">ログインページへ</a>
+            </div>
+        {% endif %}
+    </div>
+
+    <script>
+        function setReply(postId) {
+            document.getElementById('parent_id').value = postId;
+            document.getElementById('reply-target-number').innerText = 'No.' + postId;
+            document.getElementById('reply-target-display').style.display = 'flex';
+        }
+        function clearReply() {
+            document.getElementById('parent_id').value = '';
+            document.getElementById('reply-target-display').style.display = 'none';
+        }
+    </script>
+{% endblock %}
